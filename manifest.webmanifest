@@ -3,7 +3,6 @@
   "name": "DailyFit",
   "short_name": "DailyFit",
   "description": "DailyFit 本地训练记录与管理",
-  "id": "./",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
