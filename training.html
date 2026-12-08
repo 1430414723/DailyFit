@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#101411" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="DailyFit" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" type="image/png" sizes="192x192" href="./assets/dailyfit-icon-192.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="./assets/dailyfit-icon-180.png" />
+    <title>DailyFit · 训练记录</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="training.css" />
+    <script src="training-records.js" defer></script>
+    <script src="training-store.js" defer></script>
+    <script src="exercise-catalog.js" defer></script>
+    <script src="exercise-library-store.js" defer></script>
+    <script src="exercise-directory.js" defer></script>
+    <script src="user-context.js" defer></script>
+    <script src="user-data-migration.js" defer></script>
+    <script src="local-data-adapter.js" defer></script>
+    <script src="data-client.js" defer></script>
+    <script src="training-page.js" defer></script>
+    <script src="./pwa.js" defer></script>
+  </head>
+  <body>
+    <div class="background-fill-layer" aria-hidden="true">
+      <img src="assets/dailyfit-background.png" alt="" />
+    </div>
+    <div class="background-image-layer" aria-hidden="true">
+      <img src="assets/dailyfit-background.png" alt="" />
+    </div>
+    <div class="page-shell training-page-shell">
+      <header class="topbar">
+        <div class="brand-lockup">
+          <a class="brand" href="index.html" aria-label="DailyFit 首页">
+            <span class="brand-mark" aria-hidden="true">D</span>
+            <span>Daily<span class="brand-accent">Fit</span></span>
+          </a>
+          <span class="brand-credit">DESIGNED &amp; BUILT BY LAM</span>
+        </div>
+        <nav class="topbar-tools" aria-label="DailyFit 页面导航">
+          <a class="backup-open-button training-open-button" href="index.html">返回每日打卡</a>
+        </nav>
+      </header>
+
+      <section id="pwa-install-panel" class="pwa-install-panel" aria-live="polite" hidden>
+        <div class="pwa-install-copy">
+          <strong id="pwa-install-title">安装 DailyFit</strong>
+          <p id="pwa-install-message"></p>
+          <ol id="pwa-install-steps" hidden>
+            <li>使用 Safari 打开 DailyFit。</li>
+            <li>点击底部或顶部的分享按钮。</li>
+            <li>选择“添加到主屏幕”，确认名称为 DailyFit。</li>
+            <li>点击“添加”。</li>
+          </ol>
+        </div>
+        <button id="pwa-install-button" class="pwa-install-button" type="button" hidden>安装 DailyFit</button>
+      </section>
+
+      <main class="training-main">
+        <section class="intro training-intro" aria-labelledby="training-title">
+          <p class="eyebrow">YOUR TRAINING SESSION</p>
+          <h1 id="training-title">记录每一组，<span>看见训练积累。</span></h1>
+          <p class="intro-copy">训练记录独立保存在本机，不会改动每日打卡数据。</p>
+        </section>
+
+        <form id="training-form" class="training-form" novalidate>
+          <section class="card training-info-card" aria-labelledby="training-info-title">
+            <div class="card-heading">
+              <div>
+                <p class="section-kicker">SESSION DETAILS</p>
+                <h2 id="training-info-title">训练信息</h2>
+              </div>
+              <span class="heading-icon" aria-hidden="true">✳</span>
+            </div>
+            <div class="training-info-grid">
+              <label class="training-field">
+                <span class="training-field-label">训练日期</span>
+                <input id="training-date" type="date" data-input="basic" data-field="localDate" required />
+              </label>
+              <label class="training-field">
+                <span class="training-field-label">训练名称</span>
+                <input id="training-name" type="text" data-input="basic" data-field="name" maxlength="100" placeholder="例如：上肢力量" required />
+              </label>
+              <label class="training-field">
+                <span class="training-field-label">开始时间</span>
+                <input id="training-started-at" type="datetime-local" data-input="basic" data-field="startedAtInput" />
+              </label>
+              <label class="training-field">
+                <span class="training-field-label">结束时间</span>
+                <input id="training-ended-at" type="datetime-local" data-input="basic" data-field="endedAtInput" />
+              </label>
+              <label class="training-field training-note-field">
+                <span class="training-field-label">训练备注</span>
+                <textarea id="training-note" data-input="basic" data-field="note" maxlength="2000" rows="3" placeholder="记录本次训练的感受或补充信息"></textarea>
+              </label>
+            </div>
+          </section>
+
+          <section class="card training-actions-card" aria-labelledby="training-actions-title">
+            <div class="card-heading training-actions-heading">
+              <div>
+                <p class="section-kicker">EXERCISES &amp; SETS</p>
+                <h2 id="training-actions-title">训练动作</h2>
+              </div>
+              <button id="training-add-exercise" class="training-secondary-button" type="button" data-action="add-exercise">＋ 添加动作</button>
+            </div>
+            <p class="training-section-help">动作会保存名称快照。每个动作可选择自重、负重或辅助方式，并记录多个训练组。</p>
+            <div id="training-exercises" class="training-exercise-list"></div>
+          </section>
+
+          <div class="training-save-bar">
+            <p id="training-status" class="training-status" role="status" aria-live="polite">训练内容暂存在当前页面；点击保存后才会写入本机。</p>
+            <div class="training-form-actions">
+              <button id="training-new" class="training-quiet-button" type="button" data-action="new-session">新建训练</button>
+              <button id="training-save" class="primary-button training-save-button" type="submit">保存训练</button>
+            </div>
+          </div>
+        </form>
+      </main>
+
+      <footer class="page-footer">每一次认真完成的训练，都值得留下记录。<span>DAILYFIT · TRAINING</span></footer>
+    </div>
+  </body>
+</html>
