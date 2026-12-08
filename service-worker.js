@@ -1,6 +1,6 @@
 (() => {
 const CACHE_PREFIX = 'dailyfit-static-';
-const CACHE_VERSION = 'v4';
+const CACHE_VERSION = 'v5';
 const CACHE_NAME = `${CACHE_PREFIX}${CACHE_VERSION}`;
 const PRECACHE_PATHS = Object.freeze([
   './',
